@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ProductivityDashboard.Views.DashboardPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Dashboard">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <!-- Weather Card -->
+            <Frame BackgroundColor="#667eea" Padding="15" HasShadow="True">
+                <HorizontalStackLayout Spacing="15">
+                    <Label Text="{Binding Weather.Icon}" FontSize="40" VerticalOptions="Center"/>
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="{Binding Weather.Location}" FontSize="16" TextColor="White" FontAttributes="Bold"/>
+                        <Label Text="{Binding Weather.Temperature, StringFormat='{0}°C'}" FontSize="24" TextColor="White" FontAttributes="Bold"/>
+                        <Label Text="{Binding Weather.Condition}" FontSize="14" TextColor="White"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="5" HorizontalOptions="EndAndExpand">
+                        <Label Text="{Binding Weather.Humidity, StringFormat='Humidity: {0}%'}" FontSize="12" TextColor="White"/>
+                        <Label Text="{Binding Weather.WindSpeed, StringFormat='Wind: {0} km/h'}" FontSize="12" TextColor="White"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Stats Grid -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="15" RowSpacing="15">
+                
+                <!-- Total Tasks -->
+                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#4fd1c7" Padding="15" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Stats.TotalTasks}" FontSize="24" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Total Tasks" FontSize="12" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Completed Tasks -->
+                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#68d391" Padding="15" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Stats.CompletedTasks}" FontSize="24" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Completed" FontSize="12" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Productivity Score -->
+                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#fc8181" Padding="15" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Stats.ProductivityScore, StringFormat='{0:F1}%'}" FontSize="24" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Productivity" FontSize="12" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Time Spent -->
+                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="#f6ad55" Padding="15" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Stats.TotalTimeSpent, StringFormat='{0:h\\:mm}'}" FontSize="24" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Time Spent" FontSize="12" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Today's Tasks -->
+            <Frame HasShadow="True" Padding="0">
+                <VerticalStackLayout>
+                    <Label Text="Today's Tasks" FontSize="18" FontAttributes="Bold" Margin="15,10"/>
+                    <CollectionView ItemsSource="{Binding TodayTasks}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="15" ColumnDefinitions="Auto,*,Auto">
+                                    <Frame Grid.Column="0" 
+                                           BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}" 
+                                           WidthRequest="5" 
+                                           HeightRequest="40" 
+                                           VerticalOptions="Center"
+                                           CornerRadius="0"/>
+                                    
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" Margin="10,0">
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Category}" FontSize="12" TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <Label Grid.Column="2" 
+                                           Text="{Binding Priority}" 
+                                           FontSize="12" 
+                                           TextColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}"
+                                           VerticalOptions="Center"
+                                           FontAttributes="Bold"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Weekly Trend -->
+            <Frame HasShadow="True" Padding="0">
+                <VerticalStackLayout>
+                    <Label Text="Weekly Trend" FontSize="18" FontAttributes="Bold" Margin="15,10"/>
+                    <CollectionView ItemsSource="{Binding WeeklyTrend}" HeightRequest="150">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame WidthRequest="80" 
+                                       HeightRequest="120" 
+                                       BackgroundColor="#f7fafc" 
+                                       Padding="10"
+                                       HasShadow="False">
+                                    <VerticalStackLayout Spacing="5" VerticalOptions="End">
+                                        <Label Text="{Binding Day}" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold" 
+                                               HorizontalOptions="Center"/>
+                                        <BoxView 
+                                                 BackgroundColor="#4299e1" 
+                                                 VerticalOptions="End" 
+                                                 HorizontalOptions="Center"
+                                                 WidthRequest="20"
+                                                 HeightRequest="{Binding Score, Converter={StaticResource ScoreToHeightConverter}}"/>
+                                        <Label Text="{Binding CompletedTasks, StringFormat='{0}'}" 
+                                               FontSize="10" 
+                                               HorizontalOptions="Center"
+                                               FontAttributes="Bold"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
